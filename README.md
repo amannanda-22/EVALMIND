@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EvalMind — LLM Output Quality Monitor
 
 Monitor, evaluate, and alert on the quality of your RAG pipeline responses using RAGAS metrics, LLM-as-Judge scoring, and hallucination detection.
@@ -682,3 +683,6 @@ evalMind/
 ├── alembic.ini
 └── requirements.txt
 ```
+=======
+# EVALMIND
+>>>>>>> cf90cafaa941778d4996da00d650900c979d4ef5
