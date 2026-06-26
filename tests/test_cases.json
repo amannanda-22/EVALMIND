@@ -1,0 +1,245 @@
+{
+  "test_cases": [
+    {
+      "id": 1,
+      "category": "science",
+      "question": "What is photosynthesis?",
+      "answer": "Photosynthesis is the process by which plants convert sunlight, water, and carbon dioxide into glucose and oxygen. It occurs in chloroplasts, specifically using chlorophyll pigments.",
+      "context_chunks": [
+        "Photosynthesis is a biological process used by plants, algae, and some bacteria to convert light energy into chemical energy stored as glucose.",
+        "The process requires sunlight, carbon dioxide (CO2), and water (H2O). Oxygen is released as a byproduct.",
+        "Chloroplasts are the organelles where photosynthesis takes place in plant cells. They contain chlorophyll, which absorbs light energy."
+      ],
+      "ground_truth": "Photosynthesis converts light energy, CO2, and water into glucose and oxygen in plant chloroplasts."
+    },
+    {
+      "id": 2,
+      "category": "history",
+      "question": "What caused World War I?",
+      "answer": "World War I was caused by a combination of factors including the assassination of Archduke Franz Ferdinand of Austria-Hungary in 1914, the entangling alliance system in Europe, militarism, imperialism, and rising nationalism. The assassination was the immediate trigger, but underlying tensions had been building for decades.",
+      "context_chunks": [
+        "Archduke Franz Ferdinand of Austria-Hungary was assassinated on June 28, 1914, in Sarajevo by Gavrilo Princip, a Bosnian Serb nationalist.",
+        "Europe was divided into two major alliance blocs: the Triple Entente (France, Russia, Britain) and the Triple Alliance (Germany, Austria-Hungary, Italy).",
+        "Militarism, the arms race, imperial rivalries, and intense nationalism in the Balkans were underlying causes that primed Europe for conflict."
+      ],
+      "ground_truth": "WWI was triggered by the assassination of Archduke Franz Ferdinand in 1914, with underlying causes of alliances, militarism, imperialism, and nationalism."
+    },
+    {
+      "id": 3,
+      "category": "geography",
+      "question": "What is the longest river in the world?",
+      "answer": "The Nile River in Africa is traditionally considered the longest river in the world at approximately 6,650 kilometers (4,130 miles). However, some recent measurements suggest the Amazon River in South America may be longer.",
+      "context_chunks": [
+        "The Nile River flows northward through northeastern Africa and is traditionally measured at approximately 6,650 km, making it the longest river.",
+        "The Amazon River in South America is the world's largest river by volume of water discharged and is approximately 6,400 km long.",
+        "There is ongoing debate among geographers about whether the Nile or Amazon is longer, depending on how their sources are defined."
+      ],
+      "ground_truth": "The Nile River at approximately 6,650 km is traditionally considered the world's longest river, though the Amazon River is sometimes measured as longer."
+    },
+    {
+      "id": 4,
+      "category": "technology",
+      "question": "What is a neural network?",
+      "answer": "A neural network is a computational model inspired by the structure of the human brain. It consists of layers of interconnected nodes (neurons) that process information through weighted connections. Neural networks are used for tasks like image recognition, natural language processing, and decision-making.",
+      "context_chunks": [
+        "Artificial neural networks (ANNs) are computing systems inspired by biological neural networks in animal brains.",
+        "A neural network consists of an input layer, one or more hidden layers, and an output layer. Each node connects to others through edges with learnable weights.",
+        "Neural networks learn by adjusting weights during training using algorithms like backpropagation and gradient descent to minimize prediction error."
+      ],
+      "ground_truth": "A neural network is a computational model of interconnected nodes in layers that learns by adjusting weights, used for AI tasks like image recognition and NLP."
+    },
+    {
+      "id": 5,
+      "category": "medicine",
+      "question": "What is diabetes and what are its main types?",
+      "answer": "Diabetes is a chronic metabolic disease characterized by elevated blood sugar levels. Type 1 diabetes is an autoimmune condition where the pancreas produces little or no insulin. Type 2 diabetes occurs when the body doesn't use insulin effectively. Gestational diabetes develops during pregnancy.",
+      "context_chunks": [
+        "Diabetes mellitus is a group of metabolic diseases characterized by hyperglycemia (high blood sugar) resulting from defects in insulin secretion, insulin action, or both.",
+        "Type 1 diabetes is caused by autoimmune destruction of insulin-producing beta cells in the pancreas. It typically develops in childhood or young adulthood.",
+        "Type 2 diabetes is the most common form, accounting for about 90-95% of all diabetes cases. It is characterized by insulin resistance and relative insulin deficiency.",
+        "Gestational diabetes occurs during pregnancy and usually resolves after delivery, though it increases the mother's risk of developing Type 2 diabetes later."
+      ],
+      "ground_truth": "Diabetes is a metabolic disease with high blood sugar. Type 1 is autoimmune (no insulin), Type 2 is insulin resistance, and gestational develops in pregnancy."
+    },
+    {
+      "id": 6,
+      "category": "literature",
+      "question": "Who wrote Romeo and Juliet and what is it about?",
+      "answer": "Romeo and Juliet was written by William Shakespeare, likely around 1594-1596. It is a tragic play about two young lovers, Romeo Montague and Juliet Capulet, whose families are engaged in a bitter feud. Their secret romance leads to a series of tragic events culminating in both their deaths.",
+      "context_chunks": [
+        "Romeo and Juliet is a tragedy written by William Shakespeare, believed to have been written between 1594 and 1596 and first published in 1597.",
+        "The play follows Romeo Montague and Juliet Capulet, members of two feuding families in Verona, Italy. They fall in love at a party and secretly marry.",
+        "The play ends tragically when Romeo, believing Juliet to be dead, drinks poison. Juliet awakens to find Romeo dead and kills herself with his dagger."
+      ],
+      "ground_truth": "Romeo and Juliet is a tragic play by Shakespeare (c.1594-96) about two young lovers from feuding families whose romance ends in both their deaths."
+    },
+    {
+      "id": 7,
+      "category": "math",
+      "question": "What is the Pythagorean theorem?",
+      "answer": "The Pythagorean theorem states that in a right-angled triangle, the square of the length of the hypotenuse (the side opposite the right angle) is equal to the sum of the squares of the other two sides. It is expressed as a² + b² = c², where c is the hypotenuse.",
+      "context_chunks": [
+        "The Pythagorean theorem is a fundamental relation in Euclidean geometry among the three sides of a right triangle.",
+        "The theorem states: a² + b² = c², where a and b are the legs of the right triangle, and c is the hypotenuse (the side opposite the right angle).",
+        "The theorem is named after the ancient Greek philosopher Pythagoras, though knowledge of this relationship predates him in Babylonian and Indian mathematics."
+      ],
+      "ground_truth": "The Pythagorean theorem states that a² + b² = c² for a right-angled triangle, where c is the hypotenuse and a, b are the other two sides."
+    },
+    {
+      "id": 8,
+      "category": "programming",
+      "question": "What is the difference between Python lists and tuples?",
+      "answer": "Python lists are mutable ordered collections enclosed in square brackets []. Tuples are immutable ordered collections enclosed in parentheses (). Lists can be modified after creation (append, remove, etc.), while tuples cannot. Tuples are generally faster and use less memory than lists.",
+      "context_chunks": [
+        "In Python, a list is a mutable, ordered sequence of elements enclosed in square brackets. Lists support operations like append(), remove(), and pop().",
+        "A tuple is an immutable, ordered sequence of elements enclosed in parentheses. Once created, elements cannot be added, removed, or changed.",
+        "Tuples are generally more memory-efficient and faster to iterate than lists. They are used for fixed collections of items, such as coordinates or database records."
+      ],
+      "ground_truth": "Python lists are mutable (changeable) and use [], while tuples are immutable (fixed) and use (). Tuples are faster and use less memory."
+    },
+    {
+      "id": 9,
+      "category": "finance",
+      "question": "What is compound interest and how does it work?",
+      "answer": "Compound interest is interest calculated on both the initial principal and the accumulated interest from previous periods. Unlike simple interest, which is calculated only on the principal, compound interest grows exponentially over time. The formula is A = P(1 + r/n)^(nt), where P is principal, r is annual interest rate, n is compounding frequency, and t is time in years.",
+      "context_chunks": [
+        "Compound interest is interest calculated on the initial principal and also on the accumulated interest of previous periods. It differs from simple interest, which is calculated only on the principal.",
+        "The compound interest formula is A = P(1 + r/n)^(nt), where A is the final amount, P is the principal, r is the annual interest rate (as a decimal), n is the number of times interest compounds per year, and t is the time in years.",
+        "Albert Einstein reportedly called compound interest the 'eighth wonder of the world.' The power of compounding means that small, regular investments can grow significantly over long periods."
+      ],
+      "ground_truth": "Compound interest is interest earned on both principal and accumulated interest, growing exponentially using formula A = P(1 + r/n)^(nt)."
+    },
+    {
+      "id": 10,
+      "category": "law",
+      "question": "What is habeas corpus?",
+      "answer": "Habeas corpus (Latin for 'you shall have the body') is a legal remedy that requires a person in custody to be brought before a court or judge. It protects individuals against unlawful or indefinite imprisonment without charge or trial. A habeas corpus petition challenges the legality of detention and demands that authorities justify the imprisonment.",
+      "context_chunks": [
+        "Habeas corpus is a legal action through which a person can seek relief from unlawful detention of themselves or another person.",
+        "The phrase habeas corpus is Latin for 'you shall have the body.' It is a writ that requires law enforcement to bring a prisoner before the court to determine if the person's imprisonment or detention is lawful.",
+        "The right of habeas corpus has been enshrined in the U.S. Constitution (Article I, Section 9) and in many other democratic legal systems as a fundamental protection against arbitrary detention."
+      ],
+      "ground_truth": "Habeas corpus is a legal protection requiring authorities to bring a detained person before a court to justify their imprisonment, protecting against unlawful detention."
+    },
+    {
+      "id": 11,
+      "category": "science",
+      "question": "What is the theory of relativity?",
+      "answer": "The theory of relativity, developed by Albert Einstein, consists of two parts: Special Relativity (1905) and General Relativity (1915). Special Relativity introduced the famous equation E=mc² and established that the laws of physics are the same for all observers in uniform motion, with the speed of light constant. General Relativity extended this to describe gravity as the curvature of spacetime caused by mass and energy.",
+      "context_chunks": [
+        "Albert Einstein published the Special Theory of Relativity in 1905. It established that the laws of physics are the same for all non-accelerating observers and that the speed of light in a vacuum is constant.",
+        "Special Relativity introduced the famous equation E = mc², showing that energy (E) and mass (m) are interchangeable, related by the speed of light squared (c²).",
+        "General Relativity, published in 1915, extended Special Relativity to include acceleration and gravity. Einstein described gravity not as a force but as the curvature of spacetime caused by mass and energy."
+      ],
+      "ground_truth": "Einstein's theory of relativity: Special (1905) established E=mc² and constant speed of light; General (1915) described gravity as spacetime curvature caused by mass."
+    },
+    {
+      "id": 12,
+      "category": "geography",
+      "question": "What is the Amazon rainforest and why is it important?",
+      "answer": "The Amazon rainforest is the world's largest tropical rainforest, covering approximately 5.5 million square kilometers across nine South American countries, primarily Brazil. It is sometimes called the 'lungs of the Earth' because it absorbs about 2 billion tons of CO2 per year. It hosts an extraordinary biodiversity with approximately 10% of all species on Earth.",
+      "context_chunks": [
+        "The Amazon rainforest, also known as Amazonia, is the world's largest tropical rainforest covering an area of 5.5 million km², spanning Brazil, Peru, Colombia, and six other South American countries.",
+        "The Amazon is home to an estimated 10% of all species on Earth, including over 40,000 plant species, 1,300 bird species, and 3,000 types of fish.",
+        "The Amazon plays a critical role in global climate regulation, absorbing approximately 2 billion tons of carbon dioxide per year and releasing oxygen, earning it the nickname 'lungs of the Earth.'"
+      ],
+      "ground_truth": "The Amazon is the world's largest tropical rainforest at 5.5 million km², hosting 10% of Earth's species and absorbing 2 billion tons of CO2 annually."
+    },
+    {
+      "id": 13,
+      "category": "technology",
+      "question": "What is blockchain technology?",
+      "answer": "Blockchain is a distributed ledger technology that records transactions in blocks chained together cryptographically. Each block contains a cryptographic hash of the previous block, a timestamp, and transaction data, making the chain tamper-resistant. It is decentralized, meaning no single entity controls it, and is the foundation for cryptocurrencies like Bitcoin.",
+      "context_chunks": [
+        "A blockchain is a type of distributed ledger technology (DLT) that consists of a growing list of records, called blocks, that are securely linked using cryptography.",
+        "Each block contains a cryptographic hash of the previous block, a timestamp, and transaction data. This structure makes the blockchain resistant to data modification.",
+        "Blockchain technology is decentralized - it is maintained by a peer-to-peer network collectively adhering to a protocol for inter-node communication and validating new blocks. It is the underlying technology for Bitcoin and other cryptocurrencies."
+      ],
+      "ground_truth": "Blockchain is a distributed ledger of cryptographically linked blocks containing transaction data, decentralized and tamper-resistant, underpinning cryptocurrencies like Bitcoin."
+    },
+    {
+      "id": 14,
+      "category": "medicine",
+      "question": "How do vaccines work?",
+      "answer": "Vaccines work by training the immune system to recognize and fight specific pathogens without causing disease. They introduce an antigen (weakened or killed pathogen, or a protein from it) that stimulates the immune system to produce antibodies. If exposed to the actual pathogen later, the immune system can quickly recognize and neutralize it. Modern mRNA vaccines (like COVID-19 vaccines) instruct cells to produce an antigen protein, triggering an immune response.",
+      "context_chunks": [
+        "Vaccines work by stimulating the immune system to produce antibodies, just as it would if you were exposed to the disease. After vaccination, if you encounter the real pathogen, your immune system can fight it off quickly.",
+        "Traditional vaccines use weakened or killed forms of a pathogen, or a piece of the pathogen (like a protein). The immune system recognizes these as foreign and creates antibodies.",
+        "mRNA vaccines, like those developed for COVID-19, work differently. They provide genetic instructions for cells to produce an antigen protein, which triggers an immune response without using actual pathogen material."
+      ],
+      "ground_truth": "Vaccines train the immune system by introducing antigens (weakened/killed pathogens or proteins) to produce antibodies. mRNA vaccines instruct cells to make antigen proteins."
+    },
+    {
+      "id": 15,
+      "category": "history",
+      "question": "What was the Renaissance?",
+      "answer": "The Renaissance was a cultural and intellectual movement that emerged in Italy during the 14th century and spread throughout Europe, lasting until the 17th century. It represented a revival of interest in classical Greek and Roman culture, art, literature, and philosophy. Key figures include Leonardo da Vinci, Michelangelo, and Galileo. The period saw major advances in art (perspective, humanism), science (scientific method), and literature.",
+      "context_chunks": [
+        "The Renaissance was a period of European cultural, artistic, political, and scientific 'rebirth' that followed the Middle Ages. It originated in Florence, Italy, in the late 13th and 14th centuries.",
+        "Renaissance thinkers emphasized humanism - focusing on human potential and achievements rather than purely religious concerns. This led to advances in art, architecture, literature, and philosophy.",
+        "Key Renaissance figures include Leonardo da Vinci (painter, scientist, inventor), Michelangelo (sculptor, painter), Galileo Galilei (astronomer, physicist), and Nicolaus Copernicus (astronomer)."
+      ],
+      "ground_truth": "The Renaissance (14th-17th century) was a European cultural revival of classical learning, centered in Italy, advancing art, science, and humanism through figures like da Vinci and Michelangelo."
+    },
+    {
+      "id": 16,
+      "category": "programming",
+      "question": "What is object-oriented programming?",
+      "answer": "Object-oriented programming (OOP) is a programming paradigm that organizes code into 'objects' that combine data (attributes) and behavior (methods). The four main principles of OOP are encapsulation (bundling data and methods), inheritance (classes inheriting from other classes), polymorphism (same interface for different underlying forms), and abstraction (hiding complex implementation details).",
+      "context_chunks": [
+        "Object-oriented programming (OOP) is a programming paradigm based on the concept of 'objects', which can contain data in the form of fields (attributes) and code in the form of procedures (methods).",
+        "The four main principles of OOP are: Encapsulation (bundling data and methods that operate on it), Inheritance (a class deriving properties from a parent class), Polymorphism (ability to take many forms), and Abstraction (hiding implementation details).",
+        "OOP languages include Java, Python, C++, Ruby, and C#. OOP promotes code reusability, modularity, and maintainability."
+      ],
+      "ground_truth": "OOP organizes code into objects with data (attributes) and behavior (methods), with four principles: encapsulation, inheritance, polymorphism, and abstraction."
+    },
+    {
+      "id": 17,
+      "category": "science",
+      "question": "What is the water cycle?",
+      "answer": "The water cycle (hydrological cycle) is the continuous movement of water through the Earth's systems. Key stages are evaporation (water from oceans/lakes turns to vapor), condensation (water vapor cools and forms clouds), precipitation (rain/snow falls), collection (water collects in oceans, lakes, rivers), and transpiration (plants release water vapor). The sun drives the cycle by providing energy for evaporation.",
+      "context_chunks": [
+        "The water cycle, also known as the hydrological cycle, describes the continuous movement of water within the Earth and atmosphere.",
+        "Key processes include evaporation (water changes from liquid to gas), condensation (water vapor cools to form clouds), precipitation (water falls as rain or snow), and collection (water gathers in rivers, lakes, and oceans).",
+        "The sun is the primary driver of the water cycle, providing the energy needed for evaporation. Gravity drives the flow of water downhill and precipitation of water from clouds."
+      ],
+      "ground_truth": "The water cycle is the continuous movement of water through evaporation, condensation, precipitation, and collection, driven by solar energy."
+    },
+    {
+      "id": 18,
+      "category": "finance",
+      "question": "What is a stock market index?",
+      "answer": "A stock market index is a measurement of a section of the stock market, computed from the prices of selected stocks. Common examples include the S&P 500 (500 large US companies), the Dow Jones Industrial Average (30 major US companies), and the NASDAQ Composite (primarily technology companies). Indices serve as benchmarks for portfolio performance and indicators of overall market or economic health.",
+      "context_chunks": [
+        "A stock market index is a hypothetical portfolio of investment holdings that represents a segment of the financial market. It tracks the performance of a group of stocks.",
+        "The S&P 500 is a market-capitalization-weighted index of 500 leading publicly traded companies in the United States, widely regarded as the best single gauge of large-cap U.S. equities.",
+        "The Dow Jones Industrial Average (DJIA) tracks 30 prominent American companies. The NASDAQ Composite includes over 3,000 stocks and is heavily weighted toward technology companies."
+      ],
+      "ground_truth": "A stock market index tracks a group of stocks as a benchmark, like the S&P 500 (500 large US companies), Dow Jones (30 major companies), and NASDAQ (tech-heavy)."
+    },
+    {
+      "id": 19,
+      "category": "technology",
+      "question": "What is machine learning and how does it differ from traditional programming?",
+      "answer": "Machine learning (ML) is a subset of artificial intelligence where systems learn from data to improve performance without being explicitly programmed. In traditional programming, developers write explicit rules: input + rules = output. In ML, the system learns rules: input + output = rules (the model). ML algorithms include supervised learning (labeled data), unsupervised learning (finding patterns), and reinforcement learning (learning through rewards).",
+      "context_chunks": [
+        "Machine learning is a method of data analysis that automates analytical model building. Based on the idea that systems can learn from data, identify patterns and make decisions with minimal human intervention.",
+        "Traditional programming: developers write explicit rules that process input data to produce outputs. Machine learning: systems are trained on data to discover the rules themselves, then apply them to new inputs.",
+        "The three main types of machine learning are: supervised learning (trained on labeled input-output pairs), unsupervised learning (finds hidden patterns in unlabeled data), and reinforcement learning (learns through trial and error with rewards and penalties)."
+      ],
+      "ground_truth": "Machine learning lets systems learn rules from data (input + output = rules) rather than following explicit programmer-written rules (input + rules = output), using supervised, unsupervised, or reinforcement learning."
+    },
+    {
+      "id": 20,
+      "category": "science",
+      "question": "What is DNA and what is its function?",
+      "answer": "DNA (deoxyribonucleic acid) is a double-helix molecule that carries the genetic instructions for the development, functioning, growth, and reproduction of all known living organisms. It is made of four nucleotide bases: adenine (A), thymine (T), cytosine (C), and guanine (G), paired as A-T and C-G. DNA is organized into genes, which are sequences that encode proteins. The central dogma describes how DNA is transcribed into RNA, which is then translated into proteins.",
+      "context_chunks": [
+        "DNA (deoxyribonucleic acid) is a molecule composed of two polynucleotide chains that coil around each other to form a double helix. It carries genetic information for the development and functioning of living organisms.",
+        "DNA is made up of four chemical bases: adenine (A), guanine (G), cytosine (C), and thymine (T). Base pairing rules dictate that A pairs with T, and C pairs with G, creating the rungs of the double helix.",
+        "The central dogma of molecular biology describes the flow of genetic information: DNA is transcribed into messenger RNA (mRNA), which is then translated into proteins by ribosomes. Proteins carry out most of the cell's functions."
+      ],
+      "ground_truth": "DNA is a double-helix molecule with bases A, T, C, G that encodes genetic information. Genes in DNA are transcribed to RNA and translated to proteins, governing life functions."
+    }
+  ]
+}

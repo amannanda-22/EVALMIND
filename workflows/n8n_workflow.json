@@ -1,0 +1,219 @@
+{
+  "name": "EvalMind Alert Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "evalMind-alert",
+        "responseMode": "onReceived",
+        "responseCode": 200,
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Alert Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "evalmind-alert-webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"severity\"]}}",
+              "operation": "equal",
+              "value2": "critical"
+            }
+          ]
+        }
+      },
+      "id": "if-critical",
+      "name": "Is Critical?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$env.ALERT_EMAIL_RECIPIENT}}",
+        "subject": "=⚠️ EvalMind Alert: CRITICAL - {{$json[\"alert_type\"]}}",
+        "emailType": "html",
+        "message": "=<html>\n<body style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;\">\n  <div style=\"background-color: #dc3545; color: white; padding: 20px; border-radius: 8px 8px 0 0;\">\n    <h1 style=\"margin: 0;\">🚨 CRITICAL EvalMind Alert</h1>\n  </div>\n  <div style=\"background-color: #f8f9fa; padding: 20px; border: 1px solid #dee2e6;\">\n    <table style=\"width: 100%; border-collapse: collapse;\">\n      <tr>\n        <td style=\"padding: 8px; font-weight: bold; width: 40%;\">Alert Type:</td>\n        <td style=\"padding: 8px;\">{{$json[\"alert_type\"]}}</td>\n      </tr>\n      <tr style=\"background-color: #fff;\">\n        <td style=\"padding: 8px; font-weight: bold;\">Severity:</td>\n        <td style=\"padding: 8px; color: #dc3545; font-weight: bold;\">CRITICAL</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 8px; font-weight: bold;\">Evaluation ID:</td>\n        <td style=\"padding: 8px;\">{{$json[\"evaluation_id\"]}}</td>\n      </tr>\n      <tr style=\"background-color: #fff;\">\n        <td style=\"padding: 8px; font-weight: bold;\">Confidence Score:</td>\n        <td style=\"padding: 8px;\">{{$json[\"confidence_score\"]}}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 8px; font-weight: bold;\">Message:</td>\n        <td style=\"padding: 8px;\">{{$json[\"message\"]}}</td>\n      </tr>\n      <tr style=\"background-color: #fff;\">\n        <td style=\"padding: 8px; font-weight: bold;\">Timestamp:</td>\n        <td style=\"padding: 8px;\">{{$now.toISO()}}</td>\n      </tr>\n    </table>\n  </div>\n  <div style=\"background-color: #343a40; color: #adb5bd; padding: 15px; border-radius: 0 0 8px 8px; font-size: 12px;\">\n    <p style=\"margin: 0;\">This is an automated alert from <strong>EvalMind</strong> LLM Output Quality Monitor.</p>\n    <p style=\"margin: 5px 0 0 0;\">Please investigate this issue immediately.</p>\n  </div>\n</body>\n</html>",
+        "options": {
+          "allowUnauthorizedCerts": false
+        }
+      },
+      "id": "send-critical-email",
+      "name": "Send Critical Alert Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [750, 200],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-credentials",
+          "name": "Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$env.ALERT_EMAIL_RECIPIENT}}",
+        "subject": "=⚠️ EvalMind Alert: WARNING - {{$json[\"alert_type\"]}}",
+        "emailType": "html",
+        "message": "=<html>\n<body style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;\">\n  <div style=\"background-color: #fd7e14; color: white; padding: 20px; border-radius: 8px 8px 0 0;\">\n    <h1 style=\"margin: 0;\">⚠️ EvalMind Warning Alert</h1>\n  </div>\n  <div style=\"background-color: #f8f9fa; padding: 20px; border: 1px solid #dee2e6;\">\n    <table style=\"width: 100%; border-collapse: collapse;\">\n      <tr>\n        <td style=\"padding: 8px; font-weight: bold; width: 40%;\">Alert Type:</td>\n        <td style=\"padding: 8px;\">{{$json[\"alert_type\"]}}</td>\n      </tr>\n      <tr style=\"background-color: #fff;\">\n        <td style=\"padding: 8px; font-weight: bold;\">Severity:</td>\n        <td style=\"padding: 8px; color: #fd7e14; font-weight: bold;\">WARNING</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 8px; font-weight: bold;\">Evaluation ID:</td>\n        <td style=\"padding: 8px;\">{{$json[\"evaluation_id\"]}}</td>\n      </tr>\n      <tr style=\"background-color: #fff;\">\n        <td style=\"padding: 8px; font-weight: bold;\">Confidence Score:</td>\n        <td style=\"padding: 8px;\">{{$json[\"confidence_score\"]}}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 8px; font-weight: bold;\">Message:</td>\n        <td style=\"padding: 8px;\">{{$json[\"message\"]}}</td>\n      </tr>\n      <tr style=\"background-color: #fff;\">\n        <td style=\"padding: 8px; font-weight: bold;\">Timestamp:</td>\n        <td style=\"padding: 8px;\">{{$now.toISO()}}</td>\n      </tr>\n    </table>\n    <p style=\"color: #6c757d; font-size: 14px; margin-top: 15px;\">This warning has been added to your daily digest.</p>\n  </div>\n  <div style=\"background-color: #343a40; color: #adb5bd; padding: 15px; border-radius: 0 0 8px 8px; font-size: 12px;\">\n    <p style=\"margin: 0;\">This is an automated alert from <strong>EvalMind</strong> LLM Output Quality Monitor.</p>\n  </div>\n</body>\n</html>",
+        "options": {}
+      },
+      "id": "send-warning-email",
+      "name": "Send Warning Alert Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [750, 400],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-credentials",
+          "name": "Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "daily-schedule",
+      "name": "Daily Report Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 600]
+    },
+    {
+      "parameters": {
+        "url": "={{$env.EVALMIND_API_URL}}/api/v1/metrics/summary",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.EVALMIND_API_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "fetch-metrics",
+      "name": "Fetch Daily Metrics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [500, 600]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$env.ALERT_EMAIL_RECIPIENT}}",
+        "subject": "=📊 EvalMind Daily Report - {{$now.format('YYYY-MM-DD')}}",
+        "emailType": "html",
+        "message": "=<html>\n<body style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;\">\n  <div style=\"background-color: #0d6efd; color: white; padding: 20px; border-radius: 8px 8px 0 0;\">\n    <h1 style=\"margin: 0;\">📊 EvalMind Daily Report</h1>\n    <p style=\"margin: 5px 0 0 0; opacity: 0.9;\">{{$now.format('MMMM D, YYYY')}}</p>\n  </div>\n  <div style=\"background-color: #f8f9fa; padding: 20px; border: 1px solid #dee2e6;\">\n    <h2 style=\"color: #343a40; border-bottom: 2px solid #0d6efd; padding-bottom: 10px;\">Summary Statistics</h2>\n    <table style=\"width: 100%; border-collapse: collapse;\">\n      <tr style=\"background-color: #fff;\">\n        <td style=\"padding: 10px; font-weight: bold;\">Total Evaluations:</td>\n        <td style=\"padding: 10px;\">{{$json[\"total_evaluations\"] || 'N/A'}}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold;\">Avg Confidence Score:</td>\n        <td style=\"padding: 10px;\">{{$json[\"avg_confidence\"] ? ($json[\"avg_confidence\"]).toFixed(1) + '%' : 'N/A'}}</td>\n      </tr>\n      <tr style=\"background-color: #fff;\">\n        <td style=\"padding: 10px; font-weight: bold;\">Avg Faithfulness:</td>\n        <td style=\"padding: 10px;\">{{$json[\"avg_faithfulness\"] ? ($json[\"avg_faithfulness\"]).toFixed(3) : 'N/A'}}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold;\">Avg Hallucination Rate:</td>\n        <td style=\"padding: 10px;\">{{$json[\"avg_hallucination_rate\"] ? ($json[\"avg_hallucination_rate\"]).toFixed(1) + '%' : 'N/A'}}</td>\n      </tr>\n      <tr style=\"background-color: #fff;\">\n        <td style=\"padding: 10px; font-weight: bold;\">Total Cost Today (USD):</td>\n        <td style=\"padding: 10px;\">${{$json[\"total_cost_today\"] ? ($json[\"total_cost_today\"]).toFixed(4) : '0.0000'}}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px; font-weight: bold;\">Active Alerts:</td>\n        <td style=\"padding: 10px;\">{{$json[\"active_alerts\"] || 0}}</td>\n      </tr>\n      <tr style=\"background-color: #fff;\">\n        <td style=\"padding: 10px; font-weight: bold;\">Total Users:</td>\n        <td style=\"padding: 10px;\">{{$json[\"total_users\"] || 'N/A'}}</td>\n      </tr>\n    </table>\n    <div style=\"margin-top: 20px; padding: 15px; background-color: #e9ecef; border-radius: 5px;\">\n      <p style=\"margin: 0; color: #6c757d; font-size: 13px;\">View the full dashboard at your EvalMind Grafana instance or the Streamlit frontend.</p>\n    </div>\n  </div>\n  <div style=\"background-color: #343a40; color: #adb5bd; padding: 15px; border-radius: 0 0 8px 8px; font-size: 12px;\">\n    <p style=\"margin: 0;\">Automated daily report from <strong>EvalMind</strong> LLM Output Quality Monitor.</p>\n    <p style=\"margin: 5px 0 0 0;\">Report generated at 08:00 UTC. Next report tomorrow at 08:00 UTC.</p>\n  </div>\n</body>\n</html>",
+        "options": {}
+      },
+      "id": "send-daily-report",
+      "name": "Send Daily Report Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [750, 600],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-credentials",
+          "name": "Gmail OAuth2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Alert Webhook": {
+      "main": [
+        [
+          {
+            "node": "Is Critical?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Critical?": {
+      "main": [
+        [
+          {
+            "node": "Send Critical Alert Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Warning Alert Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Report Schedule": {
+      "main": [
+        [
+          {
+            "node": "Fetch Daily Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Daily Metrics": {
+      "main": [
+        [
+          {
+            "node": "Send Daily Report Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "staticData": null,
+  "meta": {
+    "instanceId": "evalmind-n8n-instance"
+  },
+  "pinData": {},
+  "versionId": "1.0.0",
+  "triggerCount": 2,
+  "tags": [
+    {
+      "id": "evalmind-tag",
+      "name": "EvalMind"
+    }
+  ]
+}
